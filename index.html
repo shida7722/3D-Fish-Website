@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" class="anim">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShidaLine — Curated Signal Studio</title>
+  <meta name="description" content="Independent self-serve curation studio for shaping programmatic media supply." />
+  <meta property="og:title" content="ShidaLine — Curated Signal Studio" />
+  <meta property="og:description" content="Independent self-serve curation studio for shaping programmatic media supply." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Luminous Scrollbar -->
+  <div class="top-scroll" data-testid="top-scrollbar" aria-hidden="true">
+    <div class="top-scroll-fill" id="topScrollFill"></div>
+    <div class="top-scroll-spark" id="topScrollSpark"></div>
+  </div>
+
+  <!-- Fixed Right-Side Section Waypoint Scrollbar -->
+  <aside class="side-rail" id="sideScrollRail" data-testid="side-scrollbar" aria-label="Section scroll indicator">
+    <span class="side-rail-pct" id="sideScrollPct">0%</span>
+    <div class="side-rail-track" aria-hidden="true">
+      <div class="side-rail-fill" id="sideRailFill"></div>
+      <div class="side-rail-knob" id="sideRailKnob"></div>
+    </div>
+    <div class="side-rail-dots">
+      <button type="button" class="side-rail-btn active" data-target="hero" aria-label="Jump to Overview">
+        <span class="side-rail-tip">Overview</span>
+      </button>
+      <button type="button" class="side-rail-btn" data-target="studio" aria-label="Jump to Studio">
+        <span class="side-rail-tip">Studio</span>
+      </button>
+      <button type="button" class="side-rail-btn" data-target="packs" aria-label="Jump to Catalog">
+        <span class="side-rail-tip">Catalog</span>
+      </button>
+      <button type="button" class="side-rail-btn" data-target="uses" aria-label="Jump to Partners">
+        <span class="side-rail-tip">Partners</span>
+      </button>
+      <button type="button" class="side-rail-btn" data-target="end" aria-label="Jump to Launch">
+        <span class="side-rail-tip">Launch</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Fixed full-viewport scene -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene-day" id="sceneDay">
+      <video
+        id="pondVid"
+        muted
+        loop
+        playsinline
+        preload="auto"
+        src="/assets/media/pond-loop.mp4"
+      ></video>
+      <canvas id="pondfx" data-testid="pondfx-canvas"></canvas>
+    </div>
+    <div class="scene-abyss" id="sceneAbyss"></div>
+    <div class="scene-night" id="sceneNight"></div>
+    <canvas id="koi" data-testid="koi-canvas"></canvas>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="nav" id="mainNav" data-in>
+    <a href="#top" class="logo" aria-label="ShidaLine home">
+      <span class="orb" aria-hidden="true"></span>
+      <span>ShidaLine</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Primary navigation">
+      <a href="#studio" class="nav-item">Studio</a>
+      <a href="#packs" class="nav-item">Packages</a>
+      <a href="#uses" class="nav-item">Partners</a>
+      <a href="#end" class="nav-item">Workflow</a>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" class="nav-login" data-modal="signin">Sign In</button>
+      <button type="button" class="pill pill-glass" data-modal="demo">Book Demo</button>
+      <button type="button" class="pill pill-dk" data-modal="start">Start Free</button>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="mobileNavDrawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle-line" aria-hidden="true"></span>
+        <span class="nav-toggle-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" hidden>
+    <a href="#studio" class="mobile-drawer-link"><span>Studio</span></a>
+    <a href="#packs" class="mobile-drawer-link"><span>Packages</span></a>
+    <a href="#uses" class="mobile-drawer-link"><span>Partners</span></a>
+    <a href="#end" class="mobile-drawer-link"><span>Workflow</span></a>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="nav-login" data-modal="signin">Sign In</button>
+      <button type="button" class="pill pill-glass" data-modal="demo">Book Demo</button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Section 1: Hero -->
+    <section id="hero">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="hero-kicker" id="heroKicker" data-in>CURATED SIGNAL STUDIO &nbsp;·&nbsp; OPENRTB 2.6</div>
+      <h1 class="hero-h1">
+        <span class="line-mask"><span class="line-span" data-in>Enter the current,</span></span>
+        <span class="line-mask"><span class="line-span hero-brand-line" data-in>ShidaLine</span></span>
+      </h1>
+      <p class="hero-sub" data-in><b>Supply Studio<sup>®</sup></b> — Shape supply before a single bid clears.</p>
+      <div class="hero-cta" data-in>
+        <button type="button" class="btn btn-fill" data-modal="start">Launch Workspace — Free</button>
+        <button type="button" class="btn btn-ghost" data-modal="demo">Schedule Walkthrough</button>
+      </div>
+      <button type="button" class="scroll-card" id="scrollBtn" data-in aria-label="Scroll down to discover ShidaLine">
+        <span>Scroll down <br />to explore</span>
+        <svg class="scroll-arrow" viewBox="0 0 22 22" aria-hidden="true">
+          <path d="M11 3v15M5 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- Section 2: Studio -->
+    <section id="studio">
+      <h2 class="studio-h2 reveal">
+        <span class="t-line-mask"><span class="t-line">The calm, independent <span class="acc">curation workbench</span></span></span>
+        <span class="t-line-mask"><span class="t-line tl2">built for modern media teams.</span></span>
+      </h2>
+      <p class="lede studio-lede reveal">
+        Filter inventory before bidding begins. Forecast scale, calibrate floors, and activate private marketplaces from a single canvas.
+      </p>
+      <div class="studio-cta reveal">
+        <button type="button" class="btn btn-fill" data-modal="start">Launch Workspace — Free</button>
+        <button type="button" class="btn btn-ghost" data-modal="demo">Schedule Walkthrough</button>
+      </div>
+
+      <div class="stats reveal" id="statsGrid">
+        <div class="stat">
+          <div class="stat-n" data-target="3.1" data-decimals="1" data-suffix="B">0.0B</div>
+          <div class="stat-l">daily bid streams refined<br />across open exchanges</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" data-target="34" data-decimals="0" data-suffix="s">0s</div>
+          <div class="stat-l">median time from brief<br />to active deal ID</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" data-target="140" data-decimals="0" data-suffix="+">0+</div>
+          <div class="stat-l">direct supply partners<br />verified at floor level</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" data-target="0" data-decimals="0" data-suffix="%">0%</div>
+          <div class="stat-l">hidden buy-side fees<br />on every curated deal</div>
+        </div>
+      </div>
+
+      <!-- Product dashboard -->
+      <div class="dash reveal" id="dash">
+        <div class="dash-top">
+          <div class="dash-logo">
+            <span class="orb" aria-hidden="true"></span>
+            <span>ShidaLine</span>
+          </div>
+          <div class="dash-crumb" id="dashCrumb">Overview &nbsp;/&nbsp; <b>Pacific Prime Streaming</b></div>
+          <div class="dash-spacer"></div>
+          <div class="dash-search" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L14 14" />
+            </svg>
+            <span>Filter deals</span>
+            <kbd>⌘K</kbd>
+          </div>
+          <span class="meta-inline meta-up">Stream Synced</span>
+          <div class="dash-avatar" aria-hidden="true">SL</div>
+        </div>
+
+        <div class="dash-body">
+          <aside class="dash-side" aria-label="Workspace navigation">
+            <div class="side-hd">STUDIO</div>
+            <button type="button" class="side-item on" data-view="Overview">
+              <svg viewBox="0 0 16 16"><path d="M2 12l3.5-4 3 2.5L14 4" /><path d="M10.5 4H14v3.5" /></svg>
+              <span>Overview</span>
+            </button>
+            <button type="button" class="side-item" data-view="Active Deals">
+              <svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5" /><path d="M2.5 7h11" /></svg>
+              <span>Active Deals</span>
+              <span class="side-cnt">28</span>
+            </button>
+            <button type="button" class="side-item" data-view="Reach Planner">
+              <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" /><path d="M8 5v3l2 1.5" /></svg>
+              <span>Reach Planner</span>
+            </button>
+            <button type="button" class="side-item" data-view="Workspaces">
+              <svg viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.2" /><path d="M2.5 13c0-2 1.6-3.2 3.5-3.2s3.5 1.2 3.5 3.2" /><circle cx="11.5" cy="6.2" r="1.7" /><path d="M11.5 9.8c1.3 0 2.3.8 2.5 2.2" /></svg>
+              <span>Workspaces</span>
+            </button>
+
+            <div class="side-hd lib">CURATION</div>
+            <button type="button" class="side-item" data-view="Audiences">
+              <svg viewBox="0 0 16 16"><path d="M8 2L2.5 5 8 8l5.5-3L8 2z" /><path d="M2.5 8L8 11l5.5-3" /><path d="M2.5 11L8 14l5.5-3" /></svg>
+              <span>Audiences</span>
+              <span class="side-cnt">42</span>
+            </button>
+            <button type="button" class="side-item" data-view="Signals">
+              <svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h7M3 12h5" /></svg>
+              <span>Signals</span>
+              <span class="side-cnt">64</span>
+            </button>
+            <button type="button" class="side-item" data-view="Quality Index">
+              <svg viewBox="0 0 16 16"><path d="M8 2.2l1.7 3.5 3.8.5-2.7 2.7.6 3.8L8 10.9 4.6 12.7l.6-3.8-2.7-2.7 3.8-.5L8 2.2z" /></svg>
+              <span>Quality Index</span>
+            </button>
+            <button type="button" class="side-item" data-view="CTV Vault">
+              <svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="7.5" rx="1.5" /><path d="M5.5 13.5h5" /></svg>
+              <span>CTV Vault</span>
+              <span class="side-cnt">16</span>
+            </button>
+          </aside>
+
+          <div class="dash-main">
+            <div class="main-hd">
+              <h3 class="main-title" id="dashMainTitle">Overview performance</h3>
+              <span class="meta-inline meta-up" id="dashTrendChip">+21.6% vs prior 30 days</span>
+              <div class="seg" role="group" aria-label="Time range">
+                <button type="button" class="seg-btn" data-range="7D">7D</button>
+                <button type="button" class="seg-btn on" data-range="30D">30D</button>
+                <button type="button" class="seg-btn" data-range="90D">90D</button>
+              </div>
+              <button type="button" class="btn-sm" data-modal="deal">+ New deal</button>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi">
+                <div class="kpi-lbl">Booked Spend</div>
+                <div class="kpi-row">
+                  <span class="kpi-val">$218.4K</span>
+                  <span class="kpi-delta up">+14.2%</span>
+                </div>
+                <svg class="spark" id="spark0" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Clear Rate</div>
+                <div class="kpi-row">
+                  <span class="kpi-val">31.8%</span>
+                  <span class="kpi-delta up">+3.6pt</span>
+                </div>
+                <svg class="spark" id="spark1" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Median CPM</div>
+                <div class="kpi-row">
+                  <span class="kpi-val">$9.14</span>
+                  <span class="kpi-delta up">-4.8%</span>
+                </div>
+                <svg class="spark" id="spark2" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Active Deals</div>
+                <div class="kpi-row">
+                  <span class="kpi-val">28</span>
+                  <span class="kpi-delta up">+6 live</span>
+                </div>
+                <svg class="spark" id="spark3" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+            </div>
+
+            <div class="charts">
+              <div class="pane">
+                <div class="pane-hd">
+                  <span>Spend &amp; clear rate</span>
+                  <div class="legend">
+                    <span><i class="swatch" style="background:#ee957c"></i>Spend</span>
+                    <span><i class="swatch" style="background:#a89bff"></i>Clear rate</span>
+                  </div>
+                </div>
+                <svg class="area-svg" id="areaChart" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+
+              <div class="pane">
+                <div class="pane-hd">
+                  <span>Channel split</span>
+                </div>
+                <div class="mix-list">
+                  <div class="mix-row">
+                    <div class="mix-top"><span>Connected TV</span><span class="mix-val">41%</span></div>
+                    <div class="mix-track"><div class="mix-fill" data-w="100%" style="background:linear-gradient(90deg, #ee957c, rgba(238, 149, 124, .65))"></div></div>
+                  </div>
+                  <div class="mix-row">
+                    <div class="mix-top"><span>High-Impact Video</span><span class="mix-val">24%</span></div>
+                    <div class="mix-track"><div class="mix-fill" data-w="58.5%" style="background:linear-gradient(90deg, #a89bff, rgba(168, 155, 255, .65))"></div></div>
+                  </div>
+                  <div class="mix-row">
+                    <div class="mix-top"><span>Editorial Display</span><span class="mix-val">19%</span></div>
+                    <div class="mix-track"><div class="mix-fill" data-w="46.3%" style="background:linear-gradient(90deg, #ffd3b4, rgba(255, 211, 180, .65))"></div></div>
+                  </div>
+                  <div class="mix-row">
+                    <div class="mix-top"><span>Digital Audio</span><span class="mix-val">10%</span></div>
+                    <div class="mix-track"><div class="mix-fill" data-w="24.4%" style="background:linear-gradient(90deg, #e8799a, rgba(232, 121, 154, .65))"></div></div>
+                  </div>
+                  <div class="mix-row">
+                    <div class="mix-top"><span>Place-Based DOOH</span><span class="mix-val">6%</span></div>
+                    <div class="mix-track"><div class="mix-fill" data-w="14.6%" style="background:linear-gradient(90deg, #c4b5fd, rgba(196, 181, 253, .65))"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tbl" role="table" aria-label="Active deals">
+              <div class="tbl-row tbl-hd" role="row">
+                <span role="columnheader">Deal Package</span>
+                <span role="columnheader">Channel</span>
+                <span role="columnheader">Floor</span>
+                <span role="columnheader">Clear Rate</span>
+                <span role="columnheader">State</span>
+              </div>
+              <div class="tbl-row" role="row">
+                <span role="cell"><b>Pacific Prime Streaming</b></span>
+                <span role="cell">CTV</span>
+                <span role="cell" class="num">$17.40</span>
+                <span role="cell" class="num">34.8%</span>
+                <span role="cell" class="status-txt live">Active</span>
+              </div>
+              <div class="tbl-row" role="row">
+                <span role="cell"><b>Harbor Auto Intenders</b></span>
+                <span role="cell">Display</span>
+                <span role="cell" class="num">$4.60</span>
+                <span role="cell" class="num">29.4%</span>
+                <span role="cell" class="status-txt live">Active</span>
+              </div>
+              <div class="tbl-row" role="row">
+                <span role="cell"><b>Evening Ambient Audio</b></span>
+                <span role="cell">Audio</span>
+                <span role="cell" class="num">$6.10</span>
+                <span role="cell" class="num">—</span>
+                <span role="cell" class="status-txt forecast">Forecasting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Packages -->
+    <section id="packs">
+      <div class="split">
+        <div class="reveal">
+          <h2 class="packs-h2">
+            <span class="t-line-mask"><span class="t-line">Forecast clearly, prune noise,</span></span>
+            <span class="t-line-mask"><span class="t-line tl2">shape floors, ship fast, <span class="acc">verify <em class="ser">truth.</em></span></span></span>
+          </h2>
+          <p class="lede packs-lede">
+            Select a tested supply blueprint, refine targeting rules in real time, and route a single Deal ID straight into any DSP you run.
+          </p>
+          <div class="packs-cta">
+            <button type="button" class="btn btn-white" data-modal="start">Explore Case Proof</button>
+            <button type="button" class="btn btn-dk" data-modal="demo">Schedule Walkthrough</button>
+          </div>
+        </div>
+
+        <div class="code-block reveal" id="codeBlock" aria-hidden="true">
+          <div class="code-hd">
+            <span>signal_packet.json</span>
+            <span>OpenRTB 2.6</span>
+          </div>
+          <pre class="code-pre" id="bidCode"><span class="caret"></span></pre>
+          <div class="code-ft">
+            <span>deal sl.lagoon.0814</span>
+            <span class="code-ready">Verified Floor · Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pack-grid">
+        <article class="pack-card glass pack-lead reveal d1">
+          <div class="pack-top">
+            <span class="pack-idx">01</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <circle cx="11" cy="11" r="6" />
+                <circle cx="11" cy="11" r="2" />
+                <path d="M11 2v3M11 17v3M2 11h3M17 11h3" />
+              </svg>
+            </span>
+          </div>
+          <div class="pack-eyebrow">AUDIENCE SIGNALS</div>
+          <h3 class="pack-title">Reach High-Intent Buyers Early</h3>
+          <p class="pack-body">First-party publisher affinity paired with curated behavioral cohorts upstream of auctions.</p>
+          <div class="pack-meta">
+            <div>
+              <div class="pack-cap">Avg. reach lift</div>
+              <div class="pack-metric">+28%</div>
+            </div>
+            <button type="button" class="arr-link" data-modal="deal">
+              <span>Inspect package</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="pack-card glass reveal d2">
+          <div class="pack-top">
+            <span class="pack-idx">02</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <rect x="4" y="5" width="14" height="9" rx="2" />
+                <path d="M8 17h6" />
+              </svg>
+            </span>
+          </div>
+          <div class="pack-eyebrow">CONNECTED TV</div>
+          <h3 class="pack-title">Prime Living-Room Screens</h3>
+          <p class="pack-body">Curated streaming apps segmented by show genre, completion strength, and clean device ID.</p>
+          <div class="pack-meta">
+            <div>
+              <div class="pack-cap">Video completion</div>
+              <div class="pack-metric">97%</div>
+            </div>
+            <button type="button" class="arr-link" data-modal="deal">
+              <span>Inspect package</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="pack-card glass reveal d3">
+          <div class="pack-top">
+            <span class="pack-idx">03</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <path d="M3 15l5-5 4 3 7-7" />
+                <path d="M14 6h5v5" />
+              </svg>
+            </span>
+          </div>
+          <div class="pack-eyebrow">CONVERSION ENGINE</div>
+          <h3 class="pack-title">Lower Cost Per Outcome</h3>
+          <p class="pack-body">Bid paths scored continuously to exclude made-for-arbitrage noise and preserve margin.</p>
+          <div class="pack-meta">
+            <div>
+              <div class="pack-cap">Avg. CPA shift</div>
+              <div class="pack-metric">−21%</div>
+            </div>
+            <button type="button" class="arr-link" data-modal="deal">
+              <span>Inspect package</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <ol class="steps reveal">
+        <li class="step-item">
+          <div>
+            <b>Select a supply blueprint</b>
+            Combine audience cohorts, quality floors, and contextual signals.
+          </div>
+        </li>
+        <li class="step-item">
+          <div>
+            <b>Inspect live reach forecasts</b>
+            Verify impression scale, clear rates, and price floors upfront.
+          </div>
+        </li>
+        <li class="step-item">
+          <div>
+            <b>Activate across any DSP</b>
+            Publish one OpenRTB Deal ID ready for campaign delivery in seconds.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 4: Partner Roles -->
+    <section id="uses">
+      <div class="uses-head">
+        <h2 class="uses-h2 reveal">
+          <span class="t-line-mask"><span class="t-line">Engineered for every team</span></span>
+          <span class="t-line-mask"><span class="t-line tl2">that shapes <em class="ser">supply.</em></span></span>
+        </h2>
+        <p class="lede uses-lede reveal">
+          Four tailored entry points into one shared core—every role gets exact controls with zero clutter.
+        </p>
+      </div>
+
+      <div class="stairs">
+        <article class="role-card glass reveal r1">
+          <div class="role-top">
+            <span class="use-tag">PARTNER ROLE</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <rect x="3" y="7" width="16" height="11" rx="2" />
+                <path d="M8 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+                <path d="M3 12h16" />
+              </svg>
+            </span>
+          </div>
+          <h3 class="role-title">Trading Desks</h3>
+          <p class="role-body">Curation turns raw auction noise into predictable reach. Own the supply path instead of guessing behind resellers.</p>
+          <div class="role-meta-list">
+            <span>Multi-client seats</span>
+            <span aria-hidden="true">·</span>
+            <span>Margin governance</span>
+          </div>
+          <div class="role-ft">
+            <button type="button" class="arr-link" data-modal="start">
+              <span>Explore workflow</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="role-card glass reveal r2">
+          <div class="role-top">
+            <span class="use-tag">PARTNER ROLE</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <path d="M4 10v3a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z" />
+                <path d="M16 8.5a4 4 0 0 1 0 6" />
+                <path d="M18.5 6.5a7 7 0 0 1 0 10" />
+              </svg>
+            </span>
+          </div>
+          <h3 class="role-title">Brand Teams</h3>
+          <p class="role-body">Direct buyers win when every placement is intentional. Eliminate made-for-arbitrage inventory before a bid fires.</p>
+          <div class="role-meta-list">
+            <span>Verified domains</span>
+            <span aria-hidden="true">·</span>
+            <span>Outcome KPIs</span>
+          </div>
+          <div class="role-ft">
+            <button type="button" class="arr-link" data-modal="start">
+              <span>Explore workflow</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="role-card glass reveal r3">
+          <div class="role-top">
+            <span class="use-tag">PARTNER ROLE</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <path d="M6 3h7l4 4v11a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 4.5 18V4.5A1.5 1.5 0 0 1 6 3z" />
+                <path d="M13 3v4h4" />
+                <path d="M8 11h6M8 14.5h4" />
+              </svg>
+            </span>
+          </div>
+          <h3 class="role-title">Media Owners</h3>
+          <p class="role-body">Capture value that middlemen usually skim. Package first-party signals cleanly and sell direct at clear price floors.</p>
+          <div class="role-meta-list">
+            <span>Direct packaging</span>
+            <span aria-hidden="true">·</span>
+            <span>Signal enrichment</span>
+          </div>
+          <div class="role-ft">
+            <button type="button" class="arr-link" data-modal="start">
+              <span>Explore workflow</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="role-card glass reveal r4">
+          <div class="role-top">
+            <span class="use-tag">PARTNER ROLE</span>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 22 22">
+                <path d="M8 7l-4 4 4 4" />
+                <path d="M14 7l4 4-4 4" />
+                <path d="M12.5 5l-3 12" />
+              </svg>
+            </span>
+          </div>
+          <h3 class="role-title">Platform Builders</h3>
+          <p class="role-body">Transparent pipes should be default infrastructure. Embed real-time curation straight inside your stack via open API.</p>
+          <div class="role-meta-list">
+            <span>OpenRTB API</span>
+            <span aria-hidden="true">·</span>
+            <span>White-label studio</span>
+          </div>
+          <div class="role-ft">
+            <button type="button" class="arr-link" data-modal="start">
+              <span>Explore workflow</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: CTA and Footer -->
+    <section id="end">
+      <div class="cta-panel glass reveal">
+        <h2 class="cta-h2">
+          <span class="t-line-mask"><span class="t-line"><strong>Start Shaping</strong></span></span>
+          <span class="t-line-mask"><span class="t-line tl2"><em class="ser">Curated Supply</em> Today.</span></span>
+        </h2>
+        <p class="lede cta-lede">
+          Open a free studio seat in under a minute and publish your first transparent Deal ID.
+        </p>
+        <div class="cta-btns">
+          <button type="button" class="btn btn-fill" data-modal="start">Launch Workspace — Free</button>
+          <button type="button" class="btn btn-ghost" data-modal="demo">Schedule Walkthrough</button>
+        </div>
+        <p class="cta-note">No card required &nbsp;·&nbsp; Live in under 60s &nbsp;·&nbsp; Cancel anytime</p>
+      </div>
+
+      <footer class="foot">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a href="#top" class="logo">
+              <span class="orb" aria-hidden="true"></span>
+              <span>ShidaLine</span>
+            </a>
+            <p class="foot-desc">
+              The calm independent studio for curating programmatic media supply, from first brief to active deal ID.
+            </p>
+            <p class="foot-meta">Global Exchanges · OpenRTB 2.6</p>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-hd">STUDIO</div>
+            <div class="foot-links">
+              <a href="#studio">Overview</a>
+              <a href="#studio">Reach Planner</a>
+              <a href="#studio">Floor Rules</a>
+            </div>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-hd">PARTNERS</div>
+            <div class="foot-links">
+              <a href="#uses">Trading Desks</a>
+              <a href="#uses">Brand Teams</a>
+              <a href="#uses">Media Owners</a>
+              <a href="#uses">Platform Builders</a>
+            </div>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-hd">FORMATS</div>
+            <div class="foot-links">
+              <a href="#packs">Connected TV</a>
+              <a href="#packs">High-Impact Video</a>
+              <a href="#packs">Editorial Display</a>
+              <a href="#packs">Digital Audio</a>
+            </div>
+          </div>
+
+          <div class="foot-col">
+            <div class="foot-hd">RESOURCES</div>
+            <div class="foot-links">
+              <a href="#studio">Supply Directory</a>
+              <a href="#packs">API Reference</a>
+              <a href="#end">Deal Spec</a>
+              <a href="#end" data-modal="demo">Contact Team</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot-legal">
+          <span>© 2026 ShidaLine — Supply Studio®</span>
+          <div class="legal-links">
+            <a href="#end">Privacy Policy</a>
+            <a href="#end">Terms of Service</a>
+            <a href="#end">Opt Out</a>
+          </div>
+        </div>
+
+        <div class="wordmark" aria-hidden="true">ShidaLine</div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Minimalist Frosted Workspace Modal -->
+  <dialog class="shida-modal" id="actionModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 class="modal-title" id="modalTitle">Launch your ShidaLine workspace</h2>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close dialog">✕</button>
+    </div>
+    <p class="modal-desc" id="modalDesc">
+      Start free with instant access to curated CTV, display, and contextual supply.
+    </p>
+    <form class="modal-form" id="modalForm" novalidate>
+      <div class="modal-field">
+        <label for="modalEmail">Work Email</label>
+        <input id="modalEmail" type="email" placeholder="alex@agency.com" required />
+      </div>
+      <div class="modal-field">
+        <label for="modalSeat">Team / Deal Name (optional)</label>
+        <input id="modalSeat" type="text" placeholder="Q3 Streaming Curation" />
+      </div>
+      <button type="submit" class="modal-submit" id="modalSubmitBtn">Create free workspace</button>
+      <div class="modal-status" id="modalStatus" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/js/pageEngine.js"></script>
+  <script type="module" src="/js/koiScene.js"></script>
+</body>
+</html>
