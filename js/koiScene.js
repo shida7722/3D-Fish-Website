@@ -276,7 +276,7 @@ export function initKoiScene() {
 
   // Load original GLB koi model locally from /assets/models/koi.glb and recolor to ShidaLine palette
   const loader = new GLTFLoader();
-  const koiUrl = '/assets/models/koi.glb';
+  const koiUrl = `${import.meta.env.BASE_URL}assets/models/koi.glb`;
 
   loader.load(koiUrl, (gltf) => {
     gltf.scene.updateMatrixWorld(true);
